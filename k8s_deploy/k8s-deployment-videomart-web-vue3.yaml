@@ -5,13 +5,13 @@ apiVersion: apps/v1
 
 metadata:
 
-  name: videomart-web-${VERSION} # 命名规范gtt-{子系统名}-{服务名}
+  name: videomart-web-vue3-${VERSION} # 命名规范gtt-{子系统名}-{服务名}
 
   namespace: ${NAMESPACE} # 环境变量，命名空间
 
   labels: # 区分不同版本的deployment，需配置
 
-    app: videomart-web # 命名规范gtt-{子系统名}-{服务名}
+    app: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
 
     version: ${VERSION} # 环境变量, 分支名称
 
@@ -23,7 +23,7 @@ spec:
 
     matchLabels: # 匹配带有什么标签的pod 需配置 要和下面的labels保持一致
 
-      app: videomart-web # 命名规范gtt-{子系统名}-{服务名}
+      app: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
 
       version: ${VERSION} # 环境变量
 
@@ -33,7 +33,7 @@ spec:
 
       labels: # 创建出来的pod带哪些标签 需配置
 
-        app: videomart-web # 命名规范gtt-{子系统名}-{服务名}
+        app: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
 
         version: ${VERSION} # 环境变量
 
@@ -58,7 +58,7 @@ spec:
 
       containers:
 
-        - name: videomart-web # 命名规范gtt-{子系统名}-{服务名}
+        - name: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
 
           image: ${IMAGE} # 镜像地址
 
