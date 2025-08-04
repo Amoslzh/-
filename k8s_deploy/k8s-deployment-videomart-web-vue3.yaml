@@ -1,0 +1,159 @@
+
+kind: Deployment
+
+apiVersion: apps/v1
+
+metadata:
+
+  name: videomart-web-vue3-${VERSION} # 命名规范gtt-{子系统名}-{服务名}
+
+  namespace: ${NAMESPACE} # 环境变量，命名空间
+
+  labels: # 区分不同版本的deployment，需配置
+
+    app: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
+
+    version: ${VERSION} # 环境变量, 分支名称
+
+spec:
+
+  replicas: ${REPLICAS} # 环境变量， 副本数
+
+  selector:
+
+    matchLabels: # 匹配带有什么标签的pod 需配置 要和下面的labels保持一致
+
+      app: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
+
+      version: ${VERSION} # 环境变量
+
+  template:
+
+    metadata:
+
+      labels: # 创建出来的pod带哪些标签 需配置
+
+        app: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
+
+        version: ${VERSION} # 环境变量
+
+      annotations:
+
+        kubectl.kubernetes.io/restartedAt: "${RESTART_TIME}"  # 环境变量
+
+    spec:
+
+      volumes:  # 存储卷 web_client有node服务需要配置这个字段
+
+        - name: host-time
+
+          hostPath:
+
+            path: /etc/localtime
+
+            type: ""
+
+
+      restartPolicy: Always
+
+      containers:
+
+        - name: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
+
+          image: ${IMAGE} # 镜像地址
+
+          imagePullPolicy: Always
+
+          ports:
+
+            - name: http-0
+
+              containerPort: 80  # 按模块写死，和容器内部模块启动端口一致
+
+              protocol: TCP
+
+          env:
+
+            - name: TZ
+
+              value: Asia/Shanghai
+
+          resources: #  需配置
+
+            requests: # 容器在节点上需要的最小资源量
+
+              cpu: ${REQUESTS_CPU} # 环境变量
+
+              memory: ${REQUESTS_MEMORY} # 环境变量
+
+            limits: # 容器可以使用的最大资源量
+
+              cpu: ${LIMITS_CPU} # 环境变量，容器可以使用的最大 CPU 是 100 毫核
+
+              memory: ${LIMITS_MEMORY} # 环境变量，容器可以使用的最大内存是 2000 MiB
+
+          volumeMounts:
+
+            - name: host-time
+
+              readOnly: true
+
+              mountPath: /etc/localtime
+
+          livenessProbe:
+
+            tcpSocket:
+
+              port: 80  # 按模块写死，和容器内部模块启动端口一致
+
+            initialDelaySeconds: 30 #写死，根据每个模块启动时间来写
+
+            timeoutSeconds: 10
+
+            successThreshold: 1
+
+            failureThreshold: 10
+
+            periodSeconds: 5
+
+          readinessProbe:
+
+            tcpSocket:
+
+              port: 80  # 按模块写死，和容器内部模块启动端口一致
+
+            initialDelaySeconds: 30 #写死，根据每个模块启动时间来写
+
+            timeoutSeconds: 10
+
+            successThreshold: 2
+
+            failureThreshold: 10
+
+            periodSeconds: 5
+
+      terminationGracePeriodSeconds: 30
+
+      dnsPolicy: ClusterFirst
+
+      nodeSelector:
+
+        environment: ${K8S_ENV} #环境变量，node集群的名称
+
+      imagePullSecrets:
+
+        - name: ${IMAGE_PULL_SECRETS} #环境变量
+
+  strategy:
+
+    type: RollingUpdate # 滚动更新 需配置
+
+    rollingUpdate:
+
+      maxUnavailable: 25%
+
+      maxSurge: 25%
+
+  revisionHistoryLimit: 10
+
+  progressDeadlineSeconds: 600
