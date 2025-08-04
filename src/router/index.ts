@@ -35,11 +35,10 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/headend/epg-management/index.vue'),
     meta: {},
   },
-  
 ];
 
 const router = createRouter({
-  history: createWebHistory('/videoMartWeb'),
+  history: createWebHistory('/videoMartWebNew'),
   routes,
 });
 
