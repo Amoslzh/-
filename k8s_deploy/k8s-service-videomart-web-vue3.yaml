@@ -3,12 +3,12 @@ kind: Service
 apiVersion: v1
 
 metadata:
-  name: videomart-web-new # 命名规范gtt-{子系统名}-{服务名}
+  name: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
 
   namespace: ${NAMESPACE} # 环境变量
 
   labels:
-    app: videomart-web-new # 命名规范gtt-{子系统名}-{服务名}
+    app: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
 
     version: ${VERSION} # 环境变量
 
@@ -23,4 +23,4 @@ spec:
       targetPort: 80 # 按模块写死，和容器内部模块启动端口一致
 
   selector:
-    app: videomart-web-new # 命名规范gtt-{子系统名}-{服务名}
+    app: videomart-web-vue3 # 命名规范gtt-{子系统名}-{服务名}
