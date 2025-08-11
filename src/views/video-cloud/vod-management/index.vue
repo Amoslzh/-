@@ -5,9 +5,9 @@
 </template>
 
 <script setup lang="ts">
-
+defineOptions({
+  name: 'VodManagement',
+});
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

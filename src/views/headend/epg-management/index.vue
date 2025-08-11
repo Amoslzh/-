@@ -5,9 +5,10 @@
 </template>
 
 <script setup lang="ts">
-
+defineOptions({
+  name: 'EpgManagement',
+});
+// Component logic goes here
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>
