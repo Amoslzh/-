@@ -1,10 +1,21 @@
 import { createApp } from 'vue';
+import ElementPlus from 'element-plus'
 import App from './App.vue';
 import router from './router';
+import i18n, { getCurrentElementPlusLocale } from './locales';
 import './index.scss';
+import 'element-plus/dist/index.css'
 
 const app = createApp(App);
 app.use(router);
+app.use(i18n);
+
+// Element Plus 国际化静态配置 - 适合微应用环境（应用重启时重新初始化）
+// 问了下基座 到时候支持多语言的时候，会刷新整个项目 所以这里直接静态配置element-plus的语言
+app.use(ElementPlus, {
+  locale: getCurrentElementPlusLocale(),
+});
+
 app.mount('#app');
 
 // 卸载应用
