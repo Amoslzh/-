@@ -19,4 +19,12 @@ export default defineConfig({
   server: {
     port: 9528,
   },
+  dev: {
+    hmr: true,
+    client: {
+      host: 'localhost',
+      protocol: 'ws',
+      port: 9877,
+    },
+  },
 });
