@@ -105,9 +105,6 @@ export function requestBuilder(builderConfig?: {
         (res.errCode === 0 || res.errCode === 200 || res.errCode === 10202168)
       ) {
 
-        if (!cfg.disableRefreshToken) {
-          // TODO不知道是要干嘛
-        }
         const dataEncryptor = getDataEncryptor();
         if (dataEncryptor) {
           let decryptResult = await dataEncryptor.decryptResponse(res, response.config.url);

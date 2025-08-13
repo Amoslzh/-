@@ -1,12 +1,14 @@
 import { createApp } from 'vue';
+import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'
 import App from './App.vue';
 import router from './router';
 import i18n, { getCurrentElementPlusLocale } from './locales';
 import './index.scss';
 import 'element-plus/dist/index.css'
-
+const pinia = createPinia()
 const app = createApp(App);
+app.use(pinia)
 app.use(router);
 app.use(i18n);
 

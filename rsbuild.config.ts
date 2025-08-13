@@ -1,6 +1,7 @@
 import { defineConfig } from '@rsbuild/core';
 import { pluginVue } from '@rsbuild/plugin-vue';
 import { pluginSass } from '@rsbuild/plugin-sass';
+import path from 'path';
 
 export default defineConfig({
   html: {
@@ -9,6 +10,9 @@ export default defineConfig({
   source: {
     entry: {
       index: './src/main.ts',
+    },
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
     },
   },
   plugins: [pluginVue(), pluginSass()],
