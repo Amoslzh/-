@@ -111,11 +111,37 @@ spec:
 
       dnsPolicy: ClusterFirst
 
-      nodeSelector:
-        environment: ${K8S_ENV} #环境变量，node集群的名称
-
       imagePullSecrets:
         - name: ${IMAGE_PULL_SECRETS} #环境变量
+
+      tolerations:
+        - key: '${TAINTS_K}' # No modification is required, it is automatically replaced
+          operator: 'Equal'
+          value: '${TAINTS_V}' # #No modification is required, it is automatically replaced
+          effect: 'NoSchedule'
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: environment
+                    operator: In
+                    values:
+                      - ${K8S_ENV} # No modification is required, it is automatically replaced
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: videomart-web-vue3 # MODIFY TO THE SERVICE APPNAME
+              topologyKey: 'kubernetes.io/hostname'
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: videomart-web-vue3
 
   strategy:
     type: RollingUpdate # 滚动更新 需配置
