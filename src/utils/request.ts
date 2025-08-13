@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { ElMessage } from 'element-plus';
-// import store from '@/store'; // 暂时注释，store未安装
 // import DateFormat from './date-format'; // 暂时注释，因为相关代码被注释了
 import LoadingManager from './loading-manager';
 import { clean } from './xss';
@@ -96,7 +95,6 @@ export function requestBuilder(builderConfig?: {
 
       // 10200002 token过期，10200003 token无效
       if (response.status === 200 && (res.errCode === 10200002 || res.errCode === 10200003)) {
-        // store.dispatch('reset'); // 暂时注释，store未安装
         await requireLogin();
         return Promise.reject('');
       } else if (
@@ -106,14 +104,7 @@ export function requestBuilder(builderConfig?: {
         response.status === 200 &&
         (res.errCode === 0 || res.errCode === 200 || res.errCode === 10202168)
       ) {
-        if (res.logTime && res.logTime) {
-          if (res.logMsg !== null && res.logMsg.length > 0) {
-            // store.dispatch(
-            //   'errorLog/addErrorLog',
-            //   DateFormat.getYMDHM(res.logTime) + ' ' + res.logMsg,
-            // ); // 暂时注释，store未安装
-          }
-        }
+
         if (!cfg.disableRefreshToken) {
           // TODO不知道是要干嘛
         }
@@ -184,17 +175,6 @@ export function requestBuilder(builderConfig?: {
       } else if (response.status === 200 && res instanceof Blob) {
         return response;
       } else {
-        // error-log
-        if (res.logTime) {
-          if (res.logMsg !== null && res.logMsg.length > 0) {
-            // store.dispatch(
-            //   'errorLog/addErrorLog',
-            //   DateFormat.getYMDHM(res.logTime) + ' ' + res.logMsg,
-            // ); // 暂时注释，store未安装
-          }
-        }
-        // store.dispatch('errorLog/addErrorLog','Internal error：'+res.message) // 暂时注释，store未安装
-        //如果头部单独设置显示MessageOnError 就显示
      
         if (!disableMessageOnError) {
           ElMessage.closeAll();
