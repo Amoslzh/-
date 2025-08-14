@@ -25,6 +25,7 @@
     </div>
     
     <div class="current-route"> 
+      <SvgIcon icon-class="vm-mega-logo" />
       <strong>当前路由:</strong> {{ route?.path || '/' }} 
     </div>
   </div>
@@ -37,6 +38,9 @@ import { useI18n } from 'vue-i18n';
 import { getSourceTag } from '@/api/source';
 import { ElMessage } from 'element-plus';
 import { useSourceManagementStore } from '@/stores/headend-access';
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
 
 const { t } = useI18n();
 const sourceManagementStore = useSourceManagementStore();
@@ -64,3 +68,12 @@ const testInterceptor = async () => {
 };
 
 </script>
+
+<style scoped lang="scss"> 
+.current-route {
+  .sv-body{
+    width: 100px;
+    height: 100px;
+  }
+}
+</style>

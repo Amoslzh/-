@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <!-- 语言切换器 -->
+    
     <div class="header">
       <div class="nav-links">
         <router-link to="/videoCloud/assetList">{{ $t('assetList') }}</router-link> |

@@ -6,8 +6,15 @@ import router from './router';
 import i18n, { getCurrentElementPlusLocale } from './locales';
 import './index.scss';
 import 'element-plus/dist/index.css'
+
+// 导入全局组件插件
+import globalComponents from './plugins/global-components';
 const pinia = createPinia()
 const app = createApp(App);
+
+// 注册全局组件
+app.use(globalComponents);
+
 app.use(pinia)
 app.use(router);
 app.use(i18n);
