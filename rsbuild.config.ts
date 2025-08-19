@@ -20,7 +20,13 @@ export default defineConfig({
     pluginVue(),
     pluginSass({
       sassLoaderOptions: {
-        additionalData: `@import "@/styles/variables.scss";`,
+        additionalData: (content: string | Buffer, loaderContext: any) => {
+          // 不对包含@forward的文件注入变量
+          if (loaderContext.resourcePath.includes('elementvar.scss')) {
+            return content.toString();
+          }
+          return `@import "@/styles/variables.scss";\n${content.toString()}`;
+        },
       },
     }),
     pluginSvgSpriteLoader({

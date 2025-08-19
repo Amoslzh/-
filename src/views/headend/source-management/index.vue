@@ -16,7 +16,7 @@
     <!-- 搜索查询 -->
     <filterNode class="filter_node" :threshold="1310">
       <template #search>
-        <el-col :span="5" class="filter_item filter_item_search">
+        <el-col :span="4" class="filter_item filter_item_search">
           <div class="label">{{ $t('source') }}</div>
           <el-input
             ref="sourceNameInput"
@@ -141,25 +141,8 @@
         />
       </template>
 
-      <!-- <el-col :span="5" class="filter_item">
-        <div class="label">{{ $t('origin') }}</div>
-        <el-select
-          v-model="filterData.origin"
-          :placeholder="$t('pleaseSelect')"
-          clearable
-          @change="handleSearch"
-        >
-          <el-option
-            v-for="item in originOptions"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          >
-          </el-option>
-        </el-select>
-      </el-col> -->
 
-      <el-col :span="5" class="filter_item">
+      <el-col :span="4" class="filter_item">
         <div class="label">{{ $t('SourceTags') }}</div>
         <el-select
           v-model="filterData.SourceTags"
@@ -179,7 +162,7 @@
         </el-select>
       </el-col>
 
-      <el-col :span="5" class="filter_item">
+      <el-col :span="4" class="filter_item">
         <div class="label">{{ $t('outputResolution') }}</div>
         <el-select
           v-model="filterData.resolutionTypeText"
@@ -198,7 +181,7 @@
         </el-select>
       </el-col>
 
-      <el-col :span="5" class="filter_item">
+      <el-col :span="4" class="filter_item">
         <div class="label">{{ $t('sourceVisibility') }}</div>
         <el-select
           v-model="filterData.visibleStatus"

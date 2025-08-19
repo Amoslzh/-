@@ -4,8 +4,8 @@ import ElementPlus from 'element-plus'
 import App from './App.vue';
 import router from './router';
 import i18n, { getCurrentElementPlusLocale } from './locales';
+import './styles/elementvar.scss';
 import './styles/index.scss';
-import 'element-plus/dist/index.css'
 
 // 导入全局组件插件
 import globalComponents from './plugins/global-components';

@@ -225,7 +225,7 @@
 }
 
 .el-select {
-  .el-input__inner {
+  .el-select__wrapper {
     border-radius: 8px !important;
     border-color: $--color-border-level2;
     font-weight: 300;
@@ -235,11 +235,11 @@
       color: $--color-gray;
     }
   }
-  .el-input__suffix {
-    .el-input__icon {
-      color: $--color-text-dark2;
-    }
-  }
+  // .el-select__suffix {
+  //   .el-input__icon {
+  //     color: $--color-text-dark2;
+  //   }
+  // }
 }
 
 // 页面筛选栏公共样式

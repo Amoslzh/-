@@ -5,15 +5,18 @@
       <template v-if="!minfilterShow">
         <slot></slot>
       </template>
-      <el-col :span="2" class="filter_item" v-if="minfilterShow"
-        ><el-popover placement="bottom-start" width="353" trigger="click">
-          <el-button slot="reference" class="filter_bt">
-            <div class="icon_button"><svg-icon icon-class="vm-filter" />Filter</div>
-          </el-button>
+      <el-col :span="2" class="filter_item" v-if="minfilterShow">
+        <el-popover placement="bottom-start" :width="353" trigger="click">
+          <template #reference>
+            <el-button class="filter_bt">
+              <div class="icon_button"><svg-icon icon-class="vm-filter" />Filter</div>
+            </el-button>
+          </template>
           <div class="min_filter_node">
             <slot name="popover"></slot>
-          </div> </el-popover
-      ></el-col>
+          </div>
+        </el-popover>
+      </el-col>
     </el-row>
     <div class="flexend_box">
       <slot name="flexend"></slot>
@@ -51,10 +54,11 @@ export default {
     });
 
     if (this.$refs.observedElement) {
-      this.observer.observe(this.$refs.observedElement.$el);
+      // Vue 3 中对于 el-row，直接使用 $el 属性
+      this.observer.observe(this.$refs.observedElement.$el || this.$refs.observedElement);
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.observer) {
       this.observer.disconnect();
     }
@@ -115,7 +119,11 @@ export default {
     min-width: 250px;
   }
   .filter_input {
-    .el-input__inner {
+    .el-input__wrapper {
+      border-radius: 8px 0px 0px 8px;
+    }
+    // Element Plus v2兼容性
+    :deep(.el-input__wrapper) {
       border-radius: 8px 0px 0px 8px;
     }
     .el-input-group__append {
