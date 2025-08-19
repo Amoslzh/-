@@ -85,7 +85,7 @@ export default {
   width: 100%;
   flex-direction: column;
   row-gap: 16px;
-  ::v-deep .label {
+  :deep(.label) {
     font-weight: 300;
     font-size: 12px;
     color: $--color-dark;
@@ -107,7 +107,7 @@ export default {
   line-height: 150%;
 }
 
-::v-deep .filter_node {
+:deep(.filter_node) {
   // width: 100%;
   flex-grow: 1;
   flex-shrink: 0;

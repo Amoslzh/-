@@ -1342,14 +1342,14 @@ export default {
   align-self: flex-end;
 }
 
-::v-deep .filter_node {
+:deep(.filter_node) {
   .filter_item {
     min-width: 220px;
   }
 }
 //filter-----end
 
-::v-deep .videomart_expand_table {
+:deep(.videomart_expand_table) {
   .stream_name_column {
     padding-left: 79px !important;
     .cell {
@@ -1482,7 +1482,7 @@ export default {
   }
 
   .videomart_list_table {
-    ::v-deep .el-table__expanded-cell {
+    :deep(.el-table__expanded-cell) {
       padding: 0px !important;
     }
 
@@ -1492,7 +1492,7 @@ export default {
       column-gap: 4px;
     }
 
-    ::v-deep .source_logo_column {
+    :deep(.source_logo_column) {
       .cell {
         display: flex;
         align-items: center;
@@ -1536,7 +1536,7 @@ export default {
   }
 }
 
-::v-deep .videomart_tag.el-tag.el-tag--warning {
+:deep(.videomart_tag.el-tag.el-tag--warning) {
   color: #7c73e5 !important;
 }
 </style>

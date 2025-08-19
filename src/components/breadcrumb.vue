@@ -64,7 +64,7 @@ export default {
     line-height: 33px;
     color: $--color-text-dark1;
   }
-  ::v-deep {
+  :deep(.el-breadcrumb) {
     .el-breadcrumb {
       display: flex;
       align-items: center;

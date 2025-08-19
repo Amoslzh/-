@@ -120,7 +120,7 @@ export default {
   color: $--color-dark;
   border: 1px solid transparent;
   border-radius: 8px;
-  ::v-deep > span {
+  :deep(> span) {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -133,7 +133,7 @@ export default {
     padding: 7px 12px;
     font-size: 12px;
     line-height: 18px;
-    ::v-deep > span {
+    :deep(> span) {
       .icon_button {
         width: 15px;
         height: 15px;
@@ -144,7 +144,7 @@ export default {
     padding: 9.5px 16px;
     font-size: 14px;
     line-height: 21px;
-    ::v-deep > span {
+    :deep(> span) {
       .icon_button {
         width: 18px;
         height: 18px;

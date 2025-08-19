@@ -878,7 +878,7 @@ export default {
   height: 100%;
   position: relative;
 
-  ::v-deep .video_player {
+  :deep(.video_player) {
     font-family: 'Montserrat';
     // width: 65vw;
     width: 100%;
@@ -1001,7 +1001,7 @@ export default {
 }
 
 // 播放错误弹不显示
-::v-deep .vjs-error {
+:deep(.vjs-error) {
   .vjs-error-display {
     overflow: hidden;
     display: none;
@@ -1012,9 +1012,9 @@ export default {
   }
 }
 // 在播放失败时不隐藏控制栏
-::v-deep .vjs-controls-disabled .vjs-control-bar,
-.vjs-using-native-controls .vjs-control-bar,
-.vjs-error .vjs-control-bar {
+:deep(.vjs-controls-disabled .vjs-control-bar),
+:deep(.vjs-using-native-controls .vjs-control-bar),
+:deep(.vjs-error .vjs-control-bar) {
   display: flex !important;
   z-index: 2;
 }

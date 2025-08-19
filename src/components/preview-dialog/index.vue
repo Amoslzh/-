@@ -63,7 +63,7 @@ export default Vue.extend({
 </script>
 <style scoped lang="scss">
 .play_vod_dialog {
-  ::v-deep .el-dialog {
+  :deep(.el-dialog) {
     margin: 0 auto !important;
     width: 65vw;
     height: 50vh;
