@@ -7,13 +7,18 @@ import i18n, { getCurrentElementPlusLocale } from './locales';
 import './styles/elementvar.scss';
 import './styles/index.scss';
 
+
 // 导入全局组件插件
 import globalComponents from './plugins/global-components';
+// 导入全局函数插件
+import globalFunctions from './plugins/global-functions';
 const pinia = createPinia()
 const app = createApp(App);
 
 // 注册全局组件
 app.use(globalComponents);
+// 注册全局函数
+app.use(globalFunctions);
 
 app.use(pinia)
 app.use(router);
@@ -24,6 +29,8 @@ app.use(i18n);
 app.use(ElementPlus, {
   locale: getCurrentElementPlusLocale(),
 });
+
+
 
 app.mount('#app');
 

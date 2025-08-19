@@ -7,6 +7,7 @@ import HelloWorld from '../components/HelloWorld.vue'
 import breadcrumb from '@/components/breadcrumb.vue';
 import PrimaryButton from '@/components/primary-button.vue';
 import filterNode from '@/components/filter-node.vue';
+import SvgButton from '@/components/svg-button.vue';
 
 // 组件映射表
 const components = {
@@ -15,7 +16,8 @@ const components = {
   HelloWorld,
   breadcrumb,
   "primary-button": PrimaryButton,
-  filterNode
+  filterNode,
+  "svg-button": SvgButton
 }
 
 export default {

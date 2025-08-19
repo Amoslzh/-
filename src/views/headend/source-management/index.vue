@@ -956,8 +956,166 @@ export default {
       
       // 暂时返回模拟数据
       setTimeout(() => {
-        this.sourceList = [];
-        this.pageData.totalCount = 0;
+        this.sourceList = [
+          {
+            sourceId: 1,
+            sourceName: 'CCTV-1综合',
+            sourceMode: 'Live',
+            imageFullUrl: 'https://picsum.photos/72/40?random=1',
+            sourceTagList: [
+              { sourceTagId: 1, sourceTagName: '央视' },
+              { sourceTagId: 2, sourceTagName: '综合' },
+              { sourceTagId: 3, sourceTagName: 'HD' }
+            ],
+            streamNum: 3,
+            resolutionTypeText: ['1080p', '720p'],
+            visibleStatus: 1, // 在线
+            streamStatus: 0, // 正常连接
+            errMsg: '',
+            streamStrategyList: [
+              {
+                streamId: 101,
+                name: 'CCTV-1 主流',
+                resolutionTypeText: ['1080p'],
+                inUseStatus: 1,
+                defaultStatus: 1
+              },
+              {
+                streamId: 102,
+                name: 'CCTV-1 备用流',
+                resolutionTypeText: ['720p'],
+                inUseStatus: 0,
+                defaultStatus: 0
+              },
+              {
+                streamId: 103,
+                name: 'CCTV-1 移动流',
+                resolutionTypeText: ['480p'],
+                inUseStatus: 0,
+                defaultStatus: 0
+              }
+            ]
+          },
+          {
+            sourceId: 2,
+            sourceName: '湖南卫视',
+            sourceMode: 'Live',
+            imageFullUrl: 'https://picsum.photos/72/40?random=2',
+            sourceTagList: [
+              { sourceTagId: 4, sourceTagName: '卫视' },
+              { sourceTagId: 5, sourceTagName: '娱乐' }
+            ],
+            streamNum: 2,
+            resolutionTypeText: ['1080p'],
+            visibleStatus: 1,
+            streamStatus: 1, // 连接错误
+            errMsg: '',
+            streamStrategyList: [
+              {
+                streamId: 201,
+                name: '湖南卫视 主流',
+                resolutionTypeText: ['1080p'],
+                inUseStatus: 1,
+                defaultStatus: 1
+              },
+              {
+                streamId: 202,
+                name: '湖南卫视 备用流',
+                resolutionTypeText: ['720p'],
+                inUseStatus: 0,
+                defaultStatus: 0
+              }
+            ]
+          },
+          {
+            sourceId: 3,
+            sourceName: '东方卫视',
+            sourceMode: 'VOD',
+            imageFullUrl: '',
+            sourceTagList: [
+              { sourceTagId: 6, sourceTagName: '卫视' },
+              { sourceTagId: 7, sourceTagName: '新闻' }
+            ],
+            streamNum: 1,
+            resolutionTypeText: ['720p'],
+            visibleStatus: 0, // 离线
+            streamStatus: 2, // N/A
+            errMsg: '14011011',
+            streamStrategyList: [
+              {
+                streamId: 301,
+                name: '东方卫视 唯一流',
+                resolutionTypeText: ['720p'],
+                inUseStatus: 1,
+                defaultStatus: 1
+              }
+            ]
+          },
+          {
+            sourceId: 4,
+            sourceName: 'HBO Max',
+            sourceMode: 'Live',
+            imageFullUrl: 'https://picsum.photos/72/40?random=4',
+            sourceTagList: [
+              { sourceTagId: 8, sourceTagName: '海外' },
+              { sourceTagId: 9, sourceTagName: '电影' },
+              { sourceTagId: 10, sourceTagName: '4K' }
+            ],
+            streamNum: 4,
+            resolutionTypeText: ['4K', '1080p', '720p'],
+            visibleStatus: 1,
+            streamStatus: 0,
+            errMsg: '',
+            streamStrategyList: [
+              {
+                streamId: 401,
+                name: 'HBO Max 4K流',
+                resolutionTypeText: ['4K'],
+                inUseStatus: 1,
+                defaultStatus: 1
+              },
+              {
+                streamId: 402,
+                name: 'HBO Max HD流',
+                resolutionTypeText: ['1080p'],
+                inUseStatus: 0,
+                defaultStatus: 0
+              },
+              {
+                streamId: 403,
+                name: 'HBO Max 标清流',
+                resolutionTypeText: ['720p'],
+                inUseStatus: 0,
+                defaultStatus: 0
+              },
+              {
+                streamId: 404,
+                name: 'HBO Max 移动流',
+                resolutionTypeText: ['480p'],
+                inUseStatus: 0,
+                defaultStatus: 0
+              }
+            ]
+          },
+          {
+            sourceId: 5,
+            sourceName: 'BBC News',
+            sourceMode: 'Live',
+            imageFullUrl: 'https://picsum.photos/72/40?random=5',
+            sourceTagList: [
+              { sourceTagId: 11, sourceTagName: '海外' },
+              { sourceTagId: 12, sourceTagName: '新闻' },
+              { sourceTagId: 13, sourceTagName: '英语' }
+            ],
+            streamNum: 0,
+            resolutionTypeText: [],
+            visibleStatus: 2, // 待审核
+            streamStatus: 2,
+            errMsg: '',
+            streamStrategyList: []
+          }
+        ];
+        this.pageData.totalCount = 5;
         this.tableloading = false;
       }, 500);
     },

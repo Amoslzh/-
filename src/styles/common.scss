@@ -175,7 +175,7 @@
     border: 1px solid $--color-border-level2;
     &::after {
       height: 10px;
-      left: 7px;
+      left: 8px;
       width: 5px;
     }
   }
@@ -214,6 +214,9 @@
           margin-left: -9px;
           margin-top: -9px;
         }
+      }
+      .el-table__expand-icon > .el-icon {
+        font-size: 17px;
       }
     }
   }
