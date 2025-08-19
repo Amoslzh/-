@@ -1,0 +1,475 @@
+// global self css
+
+// dropdown统一的样式
+.el-dropdown {
+  color: $--color-text-dark3;
+  .el-button {
+    border-radius: 8px;
+    > span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      font-family: Montserrat;
+      font-weight: 500;
+      letter-spacing: 0%;
+      text-align: center;
+    }
+    .sv-body {
+      width: 18px;
+      height: 18px;
+    }
+  }
+  .el-button--small {
+    padding: 9.5px 16px;
+    font-size: 14px;
+    line-height: 23px;
+  }
+}
+
+// dropdown下拉menu统一的样式
+.el-dropdown-menu--small .el-dropdown-menu__item {
+  font-family: Montserrat;
+  color: $--color-text-dark3;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 21px;
+  padding: 7px 12px;
+  letter-spacing: 0%;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  .sv-body {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// dialog样式统一
+.el-dialog {
+  border-radius: 8px !important;
+  .el-dialog__header {
+    padding: 16px;
+  }
+  .el-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .el-dialog__title {
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 33px;
+      color: $--color-text-dark1;
+    }
+    .el-dialog__headerbtn {
+      position: relative;
+      top: initial;
+      right: initial;
+      font-size: 24px;
+      .el-dialog__close {
+        color: $--color-dark;
+      }
+    }
+  }
+  .el-dialog__body {
+    padding: 16px;
+  }
+  .el-dialog__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px;
+    border-top: 1px solid $--color-border-level3;
+    .el-button {
+      margin-left: 0;
+    }
+  }
+}
+
+// tag样式统一
+.videomart_tag {
+  &.el-tag {
+    border-radius: 8px;
+    border-color: transparent;
+    background-color: $--color-blue-plain;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 14.63px;
+    color: $--color-blue;
+    height: 21px;
+    padding: 3px 8px;
+    &.el-tag--medium {
+      padding: 5px 8px;
+      height: 25px;
+    }
+    &.el-tag--success {
+      background-color: $--color-success-background;
+      border-color: transparent;
+      color: $--color-save;
+      &.el-tag--plain {
+        border-color: #a1e5cc;
+      }
+      .el-tag__close:hover {
+        background-color: $--color-save;
+      }
+    }
+    &.el-tag--info {
+      background-color: $--color-border-level1;
+      border-color: transparent;
+      color: $--color-border-level4;
+      &.el-tag--plain {
+        background-color: $--color-white;
+        border-color: $--color-border-level2;
+        color: $--color-dark;
+        .el-tag__close:hover {
+          background-color: $--color-dark;
+        }
+      }
+      .el-tag__close:hover {
+        background-color: $--color-border-level4;
+      }
+    }
+    &.el-tag--danger {
+      background-color: $--color-red-plain;
+      border-color: transparent;
+      color: $--color-red;
+      .el-tag__close:hover {
+        background-color: $--color-red;
+      }
+    }
+    &.el-tag--warning {
+      background-color: $--color-warning-background;
+      border-color: transparent;
+      color: $--color-warning;
+      .el-tag__close:hover {
+        background-color: $--color-warning;
+      }
+    }
+    .el-tag__close {
+      color: inherit;
+      font-size: 14px;
+      &:hover {
+        background-color: $--color-blue;
+      }
+    }
+  }
+}
+
+// table样式统一
+.videomart_list_table {
+  &.el-table {
+    font-size: 14px;
+    font-weight: 300;
+    color: $--color-text-dark1;
+    thead {
+      font-size: 14px;
+      font-weight: 500;
+      color: $--color-text-dark1;
+    }
+  }
+  .el-checkbox__inner {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid $--color-border-level2;
+    &::after {
+      height: 10px;
+      left: 7px;
+      width: 5px;
+    }
+  }
+  .el-checkbox__input.is-indeterminate .el-checkbox__inner::before {
+    top: 8px;
+  }
+  th.el-table__cell {
+    padding: 17.5px 12px;
+    .cell {
+      line-height: 21px;
+      padding: 0px !important;
+    }
+    &.is-leaf {
+      border-color: $--color-border-level3;
+    }
+  }
+  td.el-table__cell {
+    padding: 7px 0;
+    border-color: $--color-border-level3;
+    .cell {
+      line-height: 17.07px;
+      padding: 0 12px;
+    }
+    &.none_line_height .cell {
+      line-height: 0px;
+    }
+  }
+
+  //展开表格icon样式
+  td.el-table__expand-column {
+    .cell {
+      padding: 0 0 0 8px;
+      .el-table__expand-icon {
+        font-size: 17px;
+        .el-icon.el-icon-arrow-right {
+          margin-left: -9px;
+          margin-top: -9px;
+        }
+      }
+    }
+  }
+  .operation_btn_column .cell {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+.el-select {
+  .el-input__inner {
+    border-radius: 8px !important;
+    border-color: $--color-border-level2;
+    font-weight: 300;
+    font-size: 12px;
+    color: $--color-text-dark1;
+    &::placeholder {
+      color: $--color-gray;
+    }
+  }
+  .el-input__suffix {
+    .el-input__icon {
+      color: $--color-text-dark2;
+    }
+  }
+}
+
+// 页面筛选栏公共样式
+.videomart_filter_box {
+  padding: 16px;
+  display: flex;
+  .filter_item {
+    padding: 0 8px;
+    &:first-child {
+      padding-left: 0;
+    }
+    &:last-child {
+      display: flex;
+      align-items: flex-end;
+      padding-right: 0;
+    }
+    .label {
+      font-weight: 300;
+      font-size: 12px;
+      color: $--color-dark;
+      margin-bottom: 4px;
+    }
+    .el-select {
+      width: 100%;
+    }
+    .el-input__inner {
+      border-radius: 8px;
+    }
+  }
+}
+
+// 卡片公共样式
+.videomart_card {
+  border-radius: 8px !important;
+  border: 1px solid $--color-border-level3 !important;
+  .el-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14.5px 0;
+    margin: 0 16px;
+    font-weight: 700;
+    font-size: 18px;
+    color: $--color-text-dark1;
+    .el-button {
+      color: $--color-primary;
+    }
+  }
+  .el-card__body {
+    padding: 16px;
+  }
+}
+
+// 表单公共样式
+.videomart_form {
+  .el-form-item {
+    margin-bottom: 16px;
+    .el-form-item__label {
+      padding-bottom: 4px;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 21px;
+      color: $--color-dark;
+    }
+    .el-input__inner {
+      height: 40px;
+      font-weight: 300;
+      font-size: 14px;
+      border-radius: 8px;
+      color: $--color-text-dark1;
+      &::placeholder {
+        color: $--color-gray;
+      }
+    }
+    .el-textarea__inner {
+      font-weight: 300;
+      font-size: 14px;
+      border-radius: 8px;
+      color: $--color-text-dark1;
+      &::placeholder {
+        color: $--color-gray;
+      }
+    }
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// 单个input的公共样式
+.videomart_input {
+  &.el-input--small .el-input__inner {
+    height: 40px;
+    font-weight: 300;
+    font-size: 14px;
+    border-radius: 8px;
+    color: $--color-text-dark1;
+    &::placeholder {
+      color: $--color-gray;
+    }
+  }
+}
+
+// 信息弹窗
+.videomart_message_box {
+  padding: 0 !important;
+  border-radius: 8px !important;
+  .el-message-box__header {
+    padding: 16px;
+    .el-message-box__title {
+      font-weight: 700;
+      font-size: 22px;
+      color: $--color-text-dark1;
+    }
+    .el-message-box__headerbtn {
+      font-size: 24px;
+      color: #d9d9d9;
+    }
+  }
+  .el-message-box__content {
+    padding: 16px;
+    .el-message-box__message {
+      font-weight: 300;
+      color: $--color-dark;
+    }
+  }
+  .el-message-box__btns {
+    padding: 16px;
+    .el-button {
+      height: 40px;
+      border-radius: 8px;
+      padding: 9.5px 16px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+  }
+}
+
+// 表格操作按钮下拉框通用样式
+.videomart_table_operations_list {
+  width: auto;
+  padding: 4px 0 !important;
+  margin-top: 6px !important;
+  box-shadow: 0px 12px 24px 0px #111a3929 !important;
+  .popper__arrow {
+    display: none !important;
+  }
+  .el-dropdown-menu__item {
+    font-weight: 300;
+    font-size: 14px !important;
+    color: $--color-text-dark3;
+    padding: 7px 12px !important;
+    &:hover,
+    &:focus {
+      background-color: $--color-background2 !important;
+      color: $--color-text-dark3 !important;
+    }
+  }
+}
+
+// Message 消息提示
+.videomart_message_top_box {
+  padding: 13px 16px 14px 16px !important;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 150%;
+  border-radius: 8px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  .el-message__icon {
+    display: none !important;
+  }
+  &.info_1 {
+    border-color: $--color-border-level7;
+    background-color: $--color-primary-plain;
+    color: $--color-primary;
+  }
+  &.info_2 {
+    border-color: $--color-border-level8;
+    background-color: $--color-border-level1;
+    color: $--color-border-level4;
+  }
+  &.notice {
+    border-color: #ffdcb4;
+    background-color: #fff2e3;
+    color: #ffac4d;
+  }
+  &.warning {
+    border-color: #ffcab4;
+    background-color: #ffeeec;
+    color: #ff824d;
+  }
+  &.success {
+    border-color: #a1e5cc;
+    background-color: #ebfaf4;
+    color: #25b882;
+  }
+  &.error {
+    border-color: #ffccd5;
+    background-color: #fcedf0;
+    color: #ef5470;
+  }
+  .el-message__closeBtn {
+    color: #d9d9d9;
+    position: unset;
+    transform: unset;
+  }
+}
+
+// 通过点击出现的文案提示弹窗
+.videomart_text_tip_popover {
+  padding: 10px !important;
+  background: #303133 !important;
+  color: $--color-white !important;
+  border: none !important;
+  &[x-placement^='top'] .popper__arrow {
+    border-top-color: #303133 !important;
+    &::after {
+      border-top-color: #303133 !important;
+    }
+  }
+}
+
+// 自定义tooltip的index
+.videomart_tooltip {
+  z-index: 999999 !important;
+}
+
+.loading-manager {
+  z-index: 999999 !important;
+}

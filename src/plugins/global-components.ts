@@ -4,12 +4,18 @@ import type { App } from 'vue'
 import SvgIcon from '../components/svg-icon.vue'
 import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 import HelloWorld from '../components/HelloWorld.vue'
+import breadcrumb from '@/components/breadcrumb.vue';
+import PrimaryButton from '@/components/primary-button.vue';
+import filterNode from '@/components/filter-node.vue';
 
 // 组件映射表
 const components = {
   SvgIcon,
   LanguageSwitcher,
-  HelloWorld
+  HelloWorld,
+  breadcrumb,
+  "primary-button": PrimaryButton,
+  filterNode
 }
 
 export default {

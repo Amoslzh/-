@@ -1,14 +1,14 @@
 <template>
   <div id="app">
     
-    <div class="header">
+    <!-- <div class="header">
       <div class="nav-links">
         <router-link to="/videoCloud/assetList">{{ $t('assetList') }}</router-link> |
         <router-link to="/videoCloud/vodManagement">{{ $t('vodManagement') }}</router-link> |
         <router-link to="/headend/sourceManagement">{{ $t('sourceManagement') }}</router-link> |
         <router-link to="/headend/epgManagement">{{ $t('epgManagement') }}</router-link>
       </div>
-    </div>
+    </div> -->
     <router-view />
   </div>
 </template>
