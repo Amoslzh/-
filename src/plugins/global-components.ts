@@ -8,6 +8,8 @@ import breadcrumb from '@/components/breadcrumb.vue';
 import PrimaryButton from '@/components/primary-button.vue';
 import filterNode from '@/components/filter-node.vue';
 import SvgButton from '@/components/svg-button.vue';
+import pagination from '@/components/pagination';
+import MultipleSelectOperation from '@/components/multiple-select-operation';
 
 // 组件映射表
 const components = {
@@ -17,7 +19,9 @@ const components = {
   breadcrumb,
   "primary-button": PrimaryButton,
   filterNode,
-  "svg-button": SvgButton
+  "svg-button": SvgButton,
+  pagination,
+  "multiple-select-operation": MultipleSelectOperation
 }
 
 export default {

@@ -440,17 +440,17 @@
           class-name="operation_btn_column"
         >
           <template #default="{ row }">
-            <!-- <svg-button
+            <svg-button
               :disabled="row.streamNum <= 0"
               svg-name="hd-play"
               svg-bg="primary"
               @click="handlePreviewSource(row)"
-            /> -->
-            <el-button size="mini" :disabled="row.streamNum <= 0" @click="handlePreviewSource(row)">预览</el-button>
+            />
+            <!-- <el-button size="mini" :disabled="row.streamNum <= 0" @click="handlePreviewSource(row)">预览</el-button> -->
             <el-dropdown @command="command => moreOperation(command, row)">
               <span class="el-dropdown-link">
-                <!-- <svg-button svg-name="hd-more" svg-bg="primary" /> -->
-                <el-button size="mini">更多</el-button>
+                <svg-button svg-name="hd-more" svg-bg="primary" />
+                <!-- <el-button size="mini">更多</el-button> -->
               </span>
               <template #dropdown><el-dropdown-menu>
                 <template v-for="item in sourceOperations" :key="item.command">
@@ -490,21 +490,21 @@
         </el-button>
       </multiple-select-operation> -->
     </div>
-    <!-- <pagination
+    <pagination
       :current="pageData.pageNum"
       :total-num="pageData.totalCount"
       :page-size="pageData.pageSize"
       @size-change="size => pageChange(size, 'size')"
       @current-change="order => pageChange(order, 'order')"
-    /> -->
-    <el-pagination
+    />
+    <!-- <el-pagination
       :current-page="pageData.pageNum"
       :total="pageData.totalCount"
       :page-size="pageData.pageSize"
       @size-change="size => pageChange(size, 'size')"
       @current-change="order => pageChange(order, 'order')"
       layout="total, sizes, prev, pager, next, jumper"
-    />
+    /> -->
     <!-- <operationalSourceDrawer
       ref="sourceDrawer"
       :drawer-visible="sourceDrawerVisible"

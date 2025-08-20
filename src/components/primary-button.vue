@@ -10,7 +10,7 @@
       class="default_btn"
       :class="selfClass"
       :disabled="disabled"
-      v-on="$listeners"
+      v-bind="$attrs"
     >
       <svg-icon
         v-if="svgName && svgPosition === 'left'"
@@ -43,6 +43,7 @@
 <script>
 export default {
   name: 'PrimaryButton',
+  inheritAttrs: false,
   props: {
     svgName: { // svg的名称
       type: String,

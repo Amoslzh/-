@@ -9,7 +9,7 @@
       class="svg_btn"
       :class="selfClass"
       :disabled="disabled"
-      v-on="$listeners"
+      v-bind="$attrs"
     >
       <svg-icon
         v-if="svgName"
@@ -31,6 +31,7 @@
 <script>
 export default {
   name: 'SvgButton',
+  inheritAttrs: false,
   props: {
     svgBg: { // svg的背景色，primary默认、danger
       type: String,

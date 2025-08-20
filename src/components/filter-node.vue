@@ -115,6 +115,7 @@ export default {
   // width: 100%;
   flex-grow: 1;
   flex-shrink: 0;
+  flex-wrap: nowrap !important;
   .filter_item.filter_item_search {
     min-width: 250px;
   }
