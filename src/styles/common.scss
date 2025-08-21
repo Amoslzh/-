@@ -346,6 +346,19 @@
   }
 }
 
+// 筛选框中的input placeholder样式
+.videomart_filter_box {
+  .filter_input {
+    .el-input__inner {
+      &::placeholder {
+        font-weight: 300;
+        font-size: 12px;
+        color: $--color-gray !important;
+      }
+    }
+  }
+}
+
 // 信息弹窗
 .videomart_message_box {
   padding: 0 !important;

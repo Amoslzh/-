@@ -95,6 +95,10 @@ export default {
     color: $--color-dark;
     margin-bottom: 4px;
   }
+  :deep(.reset_bt) {
+    width: 60px;
+    align-self: flex-end;
+  }
 }
 
 .filter_bt {

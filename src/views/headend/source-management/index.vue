@@ -326,7 +326,7 @@
               >
                 <!-- :disabled="queryStreamStatusById(row.streamId) !== 0" -->
                 <template #default="{ row }">
-                  <!-- <svg-button
+                  <svg-button
                     svg-name="hd-play"
                     svg-bg="primary"
                     @click="handlePreviewStream(row)"
@@ -336,9 +336,9 @@
                     svg-bg="danger"
                     @click="handleDeleteStream(row, props.row)"
                     :disabled="props.row.streamNum <= 1"
-                  /> -->
-                  <el-button size="mini" @click="handlePreviewStream(row)">预览</el-button>
-                  <el-button size="mini" type="danger" @click="handleDeleteStream(row, props.row)" :disabled="props.row.streamNum <= 1">删除</el-button>
+                  />
+                  <!-- <el-button size="mini" @click="handlePreviewStream(row)">预览</el-button>
+                  <el-button size="mini" type="danger" @click="handleDeleteStream(row, props.row)" :disabled="props.row.streamNum <= 1">删除</el-button> -->
                 </template>
               </el-table-column>
             </el-table>
@@ -475,7 +475,7 @@
         </el-table-column>
         <!-- 嵌套的子表格 -->
       </el-table>
-      <!-- <multiple-select-operation
+      <multiple-select-operation
         :dialog-visible="multipleSelectVisible"
         :selected-count="selectedCount"
         @close="closeMultiHandle"
@@ -488,7 +488,7 @@
         >
           {{ button.label }}
         </el-button>
-      </multiple-select-operation> -->
+      </multiple-select-operation>
     </div>
     <pagination
       :current="pageData.pageNum"
@@ -1474,14 +1474,7 @@ export default {
 }
 
 //filter-----
-.min_filter_item {
-  .el-select {
-    width: 100%;
-  }
-}
-.reset_bt {
-  align-self: flex-end;
-}
+
 
 :deep(.filter_node) {
   .filter_item {
@@ -1491,6 +1484,9 @@ export default {
 //filter-----end
 
 :deep(.videomart_expand_table) {
+  .el-table__inner-wrapper::before{
+    content: none;
+  }
   .stream_name_column {
     padding-left: 79px !important;
     .cell {
