@@ -367,9 +367,8 @@
 
         <el-table-column width="300" :label="$t('SourceTags')">
           <template #default="{ row }">
-            <!-- <TableTagNode :taglist="row.streamTagQueryResponseDTOList"></TableTagNode> -->
-            <!-- <TableTagNode :taglist="row.sourceTagList" :containerWidth="266"></TableTagNode> -->
-            <div>{{ (row.sourceTagList || []).map(tag => tag.sourceTagName).join(', ') }}</div>
+            <TableTagNode :taglist="row.sourceTagList" :containerWidth="266"></TableTagNode>
+            <!-- <div>{{ (row.sourceTagList || []).map(tag => tag.sourceTagName).join(', ') }}</div> -->
           </template>
         </el-table-column>
 
@@ -542,7 +541,7 @@ import debounce from 'lodash-es/debounce';
 // import operationalSourceDrawer from './components/operational-source-drawer.vue';
 // import customImage from '@/components/custom-config-image/custom.vue';
 // import sourcePlayerDialog from './components/source-player-dialog.vue';
-// import TableTagNode from '../stream-management/components/TableTagNode.vue';
+import TableTagNode from './components/TableTagNode.vue';
 import {
   // getSourceList,
   deleteSource,
@@ -585,7 +584,7 @@ export default {
     // sourcePlayerDialog,
     SvgIcon,
     // customImage,
-    // TableTagNode,
+    TableTagNode,
   },
   data() {
     return {
@@ -963,9 +962,9 @@ export default {
             sourceMode: 'Live',
             imageFullUrl: 'https://picsum.photos/72/40?random=1',
             sourceTagList: [
-              { sourceTagId: 1, sourceTagName: '央视' },
-              { sourceTagId: 2, sourceTagName: '综合' },
-              { sourceTagId: 3, sourceTagName: 'HD' }
+              { sourceTagId: 1, sourceTagName: '央视', sourceTagType: 2 },
+              { sourceTagId: 2, sourceTagName: '综合', sourceTagType: 2 },
+              { sourceTagId: 3, sourceTagName: 'HD', sourceTagType: 1 }
             ],
             streamNum: 3,
             resolutionTypeText: ['1080p', '720p'],
@@ -1002,8 +1001,8 @@ export default {
             sourceMode: 'Live',
             imageFullUrl: 'https://picsum.photos/72/40?random=2',
             sourceTagList: [
-              { sourceTagId: 4, sourceTagName: '卫视' },
-              { sourceTagId: 5, sourceTagName: '娱乐' }
+              { sourceTagId: 4, sourceTagName: '卫视', sourceTagType: 2 },
+              { sourceTagId: 5, sourceTagName: '娱乐', sourceTagType: 2 }
             ],
             streamNum: 2,
             resolutionTypeText: ['1080p'],
@@ -1033,8 +1032,16 @@ export default {
             sourceMode: 'VOD',
             imageFullUrl: '',
             sourceTagList: [
-              { sourceTagId: 6, sourceTagName: '卫视' },
-              { sourceTagId: 7, sourceTagName: '新闻' }
+              { sourceTagId: 6, sourceTagName: '卫视ddddddd', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: '新闻', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: '新闻', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: 'ss', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: 'dd', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: 'ss', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: 'dd', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: 'dd', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: 'ss', sourceTagType: 2 },
+              { sourceTagId: 7, sourceTagName: 'dd', sourceTagType: 2 },
             ],
             streamNum: 1,
             resolutionTypeText: ['720p'],
@@ -1057,9 +1064,9 @@ export default {
             sourceMode: 'Live',
             imageFullUrl: 'https://picsum.photos/72/40?random=4',
             sourceTagList: [
-              { sourceTagId: 8, sourceTagName: '海外' },
-              { sourceTagId: 9, sourceTagName: '电影' },
-              { sourceTagId: 10, sourceTagName: '4K' }
+              { sourceTagId: 8, sourceTagName: '海外', sourceTagType: 3 },
+              { sourceTagId: 9, sourceTagName: '电影', sourceTagType: 2 },
+              { sourceTagId: 10, sourceTagName: '4K', sourceTagType: 1 }
             ],
             streamNum: 4,
             resolutionTypeText: ['4K', '1080p', '720p'],
@@ -1103,9 +1110,9 @@ export default {
             sourceMode: 'Live',
             imageFullUrl: 'https://picsum.photos/72/40?random=5',
             sourceTagList: [
-              { sourceTagId: 11, sourceTagName: '海外' },
-              { sourceTagId: 12, sourceTagName: '新闻' },
-              { sourceTagId: 13, sourceTagName: '英语' }
+              { sourceTagId: 11, sourceTagName: '海外', sourceTagType: 3 },
+              { sourceTagId: 12, sourceTagName: '新闻', sourceTagType: 2 },
+              { sourceTagId: 13, sourceTagName: '英语', sourceTagType: 4 }
             ],
             streamNum: 0,
             resolutionTypeText: [],

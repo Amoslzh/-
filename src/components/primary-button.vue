@@ -121,6 +121,7 @@ export default {
   color: $--color-dark;
   border: 1px solid transparent;
   border-radius: 8px;
+  box-sizing: content-box;
   :deep(> span) {
     display: flex;
     justify-content: center;
@@ -131,7 +132,7 @@ export default {
   }
 
   &.mini_size {
-    padding: 7px 12px;
+    padding: 1.5px 12px;
     font-size: 12px;
     line-height: 18px;
     :deep(> span) {
@@ -142,7 +143,7 @@ export default {
     }
   }
   &.middle_size {
-    padding: 9.5px 16px;
+    padding: 4px 16px;
     font-size: 14px;
     line-height: 21px;
     :deep(> span) {

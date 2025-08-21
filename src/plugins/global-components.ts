@@ -10,6 +10,7 @@ import filterNode from '@/components/filter-node.vue';
 import SvgButton from '@/components/svg-button.vue';
 import pagination from '@/components/pagination';
 import MultipleSelectOperation from '@/components/multiple-select-operation';
+import tipText from '@/components/tipText.vue';
 
 // 组件映射表
 const components = {
@@ -21,7 +22,8 @@ const components = {
   filterNode,
   "svg-button": SvgButton,
   pagination,
-  "multiple-select-operation": MultipleSelectOperation
+  "multiple-select-operation": MultipleSelectOperation,
+  tipText
 }
 
 export default {
