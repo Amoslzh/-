@@ -4,7 +4,7 @@
   "output": "dist",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run build:server",
+    "build": "vite build && npm run server",
     "build:server": "node -e \"console.log('✅ 前端构建完成，准备生产环境服务器...')\"",
     "preview": "vite preview --port 4173",
     "server": "node server.js",
