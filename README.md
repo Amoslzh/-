@@ -1,36 +1,21 @@
-# Rsbuild project
+# Getting Started
+- Hit run
+- Edit [App.vue](#src/App.vue) and watch it live update!
 
-## Setup
+# Learn More
 
-Install the dependencies:
+You can learn more in the [Base Extension Development Guide](https://lark-technologies.larksuite.com/docx/HvCbdSzXNowzMmxWgXsuB2Ngs7d) or [多维表格扩展脚本开发指南](https://feishu.feishu.cn/docx/U3wodO5eqome3uxFAC3cl0qanIe).
 
-```bash
-pnpm install
-```
+## Install packages
 
-## Get started
+Install packages in Shell pane or search and add in Packages pane.
 
-Start the dev server, and the app will be available at [http://localhost:3000](http://localhost:3000).
 
-```bash
-pnpm dev
-```
+## Publish
+Please npm run build first, submit it together with the dist directory, and then fill in the form:
+[Share form](https://feishu.feishu.cn/share/base/form/shrcnGFgOOsFGew3SDZHPhzkM0e)
 
-Build the app for production:
 
-```bash
-pnpm build
-```
-
-Preview the production build locally:
-
-```bash
-pnpm preview
-```
-
-## Learn more
-
-To learn more about Rsbuild, check out the following resources:
-
-- [Rsbuild documentation](https://rsbuild.rs) - explore Rsbuild features and APIs.
-- [Rsbuild GitHub repository](https://github.com/web-infra-dev/rsbuild) - your feedback and contributions are welcome!
+## 发布
+请先npm run build，连同dist目录一起提交，然后再填写表单：
+[共享表单](https://feishu.feishu.cn/share/base/form/shrcnGFgOOsFGew3SDZHPhzkM0e)

@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "pull-i18n": "node scripts/pull-i18n.js",
+    "pull-i18n:videomart": "node scripts/pull-i18n.js videomart",
+    "pull-i18n:basefream": "node scripts/pull-i18n.js basefream",
+    "pull-i18n:videomart:nested": "node scripts/pull-i18n.js videomart --nested",
+    "pull-i18n:basefream:nested": "node scripts/pull-i18n.js basefream --nested",
+    "pull-i18n:no-force": "node scripts/pull-i18n.js videomart --no-force",
+    "pull-i18n:list": "curl http://localhost:3001/api/i18n/projects",
+    "pull-i18n:help": "node scripts/pull-i18n.js --help"
+  }
+}

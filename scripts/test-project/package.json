@@ -1,0 +1,10 @@
+{
+  "name": "test-i18n-project",
+  "version": "1.0.0",
+  "scripts": {
+    "pull-i18n": "node scripts/pull-i18n.js",
+    "pull-i18n:videomart": "node scripts/pull-i18n.js videomart",
+    "pull-i18n:basefream": "node scripts/pull-i18n.js basefream",
+    "test-help": "node scripts/pull-i18n.js --help"
+  }
+}

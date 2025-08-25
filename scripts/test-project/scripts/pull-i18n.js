@@ -1,0 +1,223 @@
+#!/usr/bin/env node
+
+const fs = require('fs');
+const path = require('path');
+const https = require('https');
+const http = require('http');
+
+/**
+ * 多语言文件拉取脚本
+ * 用法: node pull-i18n.js [项目名] [选项]
+ * 例如: node pull-i18n.js videomart
+ * 或者: npm run pull-i18n videomart
+ */
+
+// 配置
+const CONFIG = {
+  // 多语言文件服务器地址
+  SERVER_URL: 'http://localhost:3001',
+  // 本地i18n文件夹路径
+  LOCAL_I18N_DIR: './src/locales',
+  // 支持的语言
+  LANGUAGES: ['zh', 'en']
+};
+
+// 解析命令行参数
+const args = process.argv.slice(2);
+const projectName = args[0];
+const options = {
+  force: args.includes('--force') || args.includes('-f'),
+  verbose: args.includes('--verbose') || args.includes('-v'),
+  help: args.includes('--help') || args.includes('-h')
+};
+
+// 显示帮助信息
+function showHelp() {
+  console.log(`
+多语言文件拉取工具
+
+用法:
+  node pull-i18n.js <项目名> [选项]
+  npm run pull-i18n <项目名> [选项]
+
+参数:
+  <项目名>        要拉取的项目名称 (如: videomart, basefream)
+
+选项:
+  -f, --force     强制覆盖本地文件
+  -v, --verbose   显示详细输出
+  -h, --help      显示此帮助信息
+
+示例:
+  node pull-i18n.js videomart
+  node pull-i18n.js basefream --force
+  npm run pull-i18n videomart
+`);
+}
+
+// 日志函数
+function log(message, type = 'info') {
+  const timestamp = new Date().toLocaleTimeString();
+  const prefix = type === 'error' ? '❌' : type === 'success' ? '✅' : 'ℹ️';
+  console.log(`[${timestamp}] ${prefix} ${message}`);
+}
+
+function verbose(message) {
+  if (options.verbose) {
+    log(message, 'verbose');
+  }
+}
+
+// 创建目录
+function ensureDir(dirPath) {
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
+    verbose(`创建目录: ${dirPath}`);
+  }
+}
+
+// HTTP请求函数
+function makeRequest(url) {
+  return new Promise((resolve, reject) => {
+    const protocol = url.startsWith('https') ? https : http;
+    
+    protocol.get(url, (res) => {
+      let data = '';
+      
+      res.on('data', (chunk) => {
+        data += chunk;
+      });
+      
+      res.on('end', () => {
+        try {
+          if (res.statusCode === 200) {
+            resolve(JSON.parse(data));
+          } else {
+            reject(new Error(`HTTP ${res.statusCode}: ${data}`));
+          }
+        } catch (error) {
+          reject(new Error(`解析响应失败: ${error.message}`));
+        }
+      });
+    }).on('error', (error) => {
+      reject(error);
+    });
+  });
+}
+
+// 下载文件
+function downloadFile(url, filePath) {
+  return new Promise((resolve, reject) => {
+    const protocol = url.startsWith('https') ? https : http;
+    
+    protocol.get(url, (res) => {
+      if (res.statusCode === 200) {
+        const fileStream = fs.createWriteStream(filePath);
+        res.pipe(fileStream);
+        
+        fileStream.on('finish', () => {
+          fileStream.close();
+          resolve();
+        });
+        
+        fileStream.on('error', reject);
+      } else {
+        reject(new Error(`HTTP ${res.statusCode}`));
+      }
+    }).on('error', reject);
+  });
+}
+
+// 检查文件是否存在
+function checkFileExists(filePath) {
+  return fs.existsSync(filePath);
+}
+
+// 主要拉取函数
+async function pullI18nFiles(projectName) {
+  try {
+    log(`开始拉取项目 "${projectName}" 的多语言文件...`);
+    
+    // 1. 检查项目是否存在
+    const checkUrl = `${CONFIG.SERVER_URL}/api/i18n/check/${projectName}`;
+    verbose(`检查项目存在性: ${checkUrl}`);
+    
+    let projectInfo;
+    try {
+      projectInfo = await makeRequest(checkUrl);
+    } catch (error) {
+      throw new Error(`项目 "${projectName}" 不存在或服务器无法访问: ${error.message}`);
+    }
+    
+    if (!projectInfo.exists) {
+      throw new Error(`项目 "${projectName}" 不存在`);
+    }
+    
+    log(`找到项目 "${projectName}"，包含 ${projectInfo.languages.length} 个语言文件`);
+    
+    // 2. 创建本地目录
+    const localProjectDir = path.join(CONFIG.LOCAL_I18N_DIR, projectName);
+    ensureDir(CONFIG.LOCAL_I18N_DIR);
+    ensureDir(localProjectDir);
+    
+    // 3. 下载每个语言文件
+    let downloadedCount = 0;
+    let skippedCount = 0;
+    
+    for (const lang of projectInfo.languages) {
+      const fileName = `${lang}.json`;
+      const localFilePath = path.join(localProjectDir, fileName);
+      const downloadUrl = `${CONFIG.SERVER_URL}/api/i18n/download/${projectName}/${lang}`;
+      
+      // 检查本地文件是否存在
+      if (checkFileExists(localFilePath) && !options.force) {
+        log(`跳过 ${fileName} (文件已存在，使用 --force 强制覆盖)`, 'info');
+        skippedCount++;
+        continue;
+      }
+      
+      try {
+        verbose(`下载: ${downloadUrl} -> ${localFilePath}`);
+        await downloadFile(downloadUrl, localFilePath);
+        log(`下载成功: ${fileName}`, 'success');
+        downloadedCount++;
+      } catch (error) {
+        log(`下载失败 ${fileName}: ${error.message}`, 'error');
+      }
+    }
+    
+    // 4. 总结
+    log(`拉取完成! 下载: ${downloadedCount} 个文件, 跳过: ${skippedCount} 个文件`, 'success');
+    log(`文件保存在: ${localProjectDir}`);
+    
+  } catch (error) {
+    log(`拉取失败: ${error.message}`, 'error');
+    process.exit(1);
+  }
+}
+
+// 主函数
+async function main() {
+  if (options.help) {
+    showHelp();
+    return;
+  }
+  
+  if (!projectName) {
+    log('错误: 请指定项目名称', 'error');
+    log('使用 --help 查看用法');
+    process.exit(1);
+  }
+  
+  await pullI18nFiles(projectName);
+}
+
+// 执行
+if (require.main === module) {
+  main().catch((error) => {
+    log(`未预期的错误: ${error.message}`, 'error');
+    process.exit(1);
+  });
+}
+
+module.exports = { pullI18nFiles, CONFIG };

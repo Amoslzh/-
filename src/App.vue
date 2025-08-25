@@ -1,32 +1,25 @@
+<script setup>
+import Form from './components/Form.vue'
+</script>
+
 <template>
-  <div id="app">
-    
-    <!-- <div class="header">
-      <div class="nav-links">
-        <router-link to="/videoCloud/assetList">{{ $t('assetList') }}</router-link> |
-        <router-link to="/videoCloud/vodManagement">{{ $t('vodManagement') }}</router-link> |
-        <router-link to="/headend/sourceManagement">{{ $t('sourceManagement') }}</router-link> |
-        <router-link to="/headend/epgManagement">{{ $t('epgManagement') }}</router-link>
-      </div>
-    </div> -->
-    <router-view />
-  </div>
+  <main>
+    <h4>编辑 <code>src/App.vue</code> 并保存以重新加载</h4>
+    <Form />
+  </main>
 </template>
 
-<script setup lang="ts">
-import { useRouter} from 'vue-router';
-import { getBase } from './utils/base';
-
-
-const router = useRouter();
-const base = getBase();
-
-
-
-if (base?.bus) {
-  base.bus.$on('newPage', (data: Record<string, unknown>) => {
-    const page = (data.page as string) || '';
-    router.push(`/${page}`);
-  });
-}
-</script>
+<style scoped>
+  main {
+    padding: 1rem;
+  }
+  h4 {
+    font-size: calc(1.275rem + 0.3vw);
+    margin-bottom: 1rem;
+  }
+  code {
+    font-size: 0.875em;
+    color: #d63384;
+    word-wrap: break-word;
+  }
+</style>
