@@ -1,5 +1,5 @@
 {
-  "name": "Vue Template",
+  "name": "videomart-web-vue3",
   "version": "1.0.0",
   "output": "dist",
   "scripts": {
