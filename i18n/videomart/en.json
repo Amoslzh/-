@@ -1,8 +1,8 @@
 {
-  "videomart.videocloud.asset": "asset",
-  "videomart.headend.stream": "stream",
-  "videomart.headend.source": "source",
+  "videocloud.asset": "asset",
   "ddqwdq": "sdas",
+  "headend.stream": "stream",
+  "headend.source": "source",
   "videomart.epg.epg": "epg",
   "videomart.epg.channel": "channel",
   "videomart.epg.channeldasd": "wwqqq"

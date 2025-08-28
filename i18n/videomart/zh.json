@@ -1,8 +1,11 @@
 {
-  "videomart.videocloud.asset": "媒资",
-  "videomart.headend.stream": "流",
-  "videomart.headend.source": "源",
+  "test.a": "a",
+  "test.c": "c",
+  "test.b": "b",
+  "videocloud.asset": "媒资",
   "ddqwdq": "qqqcc",
+  "headend.stream": "流",
+  "headend.source": "源",
   "videomart.epg.epg": "节目单",
   "videomart.epg.channel": "频道",
   "videomart.epg.channeldasd": "fff"
