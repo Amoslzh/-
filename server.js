@@ -183,7 +183,7 @@ app.post('/api/save-i18n-files-by-folder', (req, res) => {
 
     // 遍历每个文件夹的数据
     Object.entries(folderData).forEach(([folderName, data]) => {
-      const { zhData, enData, recordCount } = data;
+      const { recordCount, ...languageData } = data;
       
       // 生成文件夹安全的名称（移除特殊字符）
       const safeFolderName = folderName.replace(/[^\w\u4e00-\u9fa5-]/g, '_');
@@ -194,38 +194,44 @@ app.post('/api/save-i18n-files-by-folder', (req, res) => {
         fs.mkdirSync(folderPath, { recursive: true });
       }
       
-      // 保存中文语言文件
-      const zhFilePath = path.join(folderPath, 'zh.json');
-      const zhJsonString = JSON.stringify(zhData, null, 2);
-      fs.writeFileSync(zhFilePath, zhJsonString, 'utf8');
+      const savedFiles = {};
+      const savedPaths = {};
+      let folderFileCount = 0;
       
-      // 保存英文语言文件
-      const enFilePath = path.join(folderPath, 'en.json');
-      const enJsonString = JSON.stringify(enData, null, 2);
-      fs.writeFileSync(enFilePath, enJsonString, 'utf8');
+      // 动态保存所有语言文件
+      Object.entries(languageData).forEach(([dataKey, langData]) => {
+        // 从dataKey提取语言标识（如：zhData -> zh, enData -> en, jaData -> ja）
+        const langKey = dataKey.endsWith('Data') ? dataKey.slice(0, -4) : dataKey;
+        
+        if (langData && typeof langData === 'object') {
+          const langFilePath = path.join(folderPath, `${langKey}.json`);
+          const langJsonString = JSON.stringify(langData, null, 2);
+          fs.writeFileSync(langFilePath, langJsonString, 'utf8');
+          
+          savedFiles[langKey] = `${langKey}.json`;
+          savedPaths[langKey] = langFilePath;
+          folderFileCount++;
+          
+          console.log(`  ${langKey}: ${langFilePath} (${Object.keys(langData).length} 条)`);
+        }
+      });
       
       results.push({
         folderName: folderName,
         safeFolderName: safeFolderName,
-        files: {
-          zh: 'zh.json',
-          en: 'en.json'
-        },
+        files: savedFiles,
         recordCount: recordCount,
         paths: {
           folder: folderPath,
-          zh: zhFilePath,
-          en: enFilePath
+          ...savedPaths
         }
       });
       
-      totalFiles += 2; // 每个文件夹生成2个文件（zh + en）
+      totalFiles += folderFileCount;
       totalRecords += recordCount;
       
       console.log(`文件夹 "${folderName}" 的多语言文件已保存:`);
       console.log(`  目录: ${folderPath}`);
-      console.log(`  中文: ${zhFilePath} (${Object.keys(zhData).length} 条)`);
-      console.log(`  英文: ${enFilePath} (${Object.keys(enData).length} 条)`);
     });
     
     res.json({ 

@@ -50,7 +50,7 @@
           </el-option-group>
         </el-select>
     </el-form-item>
-    <el-button type="primary" plain size="large" @click="addRecord">新增一行记录</el-button>
+    <!-- <el-button type="primary" plain size="large" @click="addRecord">新增一行记录</el-button> -->
     <el-button 
       type="warning" 
       plain 
@@ -61,6 +61,17 @@
     >
       <el-icon><Upload /></el-icon>
       导入多语言文件
+    </el-button>
+    
+    <el-button 
+      type="info" 
+      plain 
+      size="large" 
+      @click="openConfigDialog" 
+      style="margin-left: 10px;"
+    >
+      <el-icon><Setting /></el-icon>
+      语言字段配置
     </el-button>
     
     <el-divider content-position="left">导出功能</el-divider>
@@ -80,13 +91,14 @@
     <el-form :model="importDialog" label-position="top" label-width="100px">
       <el-form-item label="选择语言字段">
         <el-select v-model="importDialog.targetLanguage" placeholder="请选择要导入的语言字段" style="width: 100%;">
-          <el-option label="中文字段" value="zh">
-            <span>中文字段</span>
-            <span style="float: right; color: var(--el-text-color-secondary);">导入到"中文"列</span>
-          </el-option>
-          <el-option label="英文字段" value="en">
-            <span>英文字段</span>
-            <span style="float: right; color: var(--el-text-color-secondary);">导入到"英文"列</span>
+          <el-option 
+            v-for="config in enabledLanguageConfigs" 
+            :key="config.jsonKey"
+            :label="`${config.fieldName}字段`" 
+            :value="config.jsonKey"
+          >
+            <span>{{ config.fieldName }}字段</span>
+            <span style="float: right; color: var(--el-text-color-secondary);">导入到"{{ config.fieldName }}"列</span>
           </el-option>
         </el-select>
       </el-form-item>
@@ -148,6 +160,70 @@
       </div>
     </template>
   </el-dialog>
+
+  <!-- 语言字段配置弹窗 -->
+  <el-dialog
+    v-model="configDialog.visible"
+    title="语言字段配置"
+    width="400px"
+    :close-on-click-modal="false"
+  >
+    <div class="config-description">
+      <el-alert
+        title="配置说明"
+        description="配置多维表格中的语言字段名称及其对应的JSON文件命名。字段名称需要与多维表格中的列名完全一致。"
+        type="info"
+        :closable="false"
+        show-icon
+      />
+    </div>
+    
+    <el-table :data="languageConfig" style="width: 100%; margin-top: 20px;">
+      <el-table-column prop="enabled" label="启用" width="40">
+        <template #default="scope">
+          <el-checkbox v-model="scope.row.enabled" />
+        </template>
+      </el-table-column>
+      <el-table-column prop="fieldName" label="表格字段名" >
+        <template #default="scope">
+          <el-input v-model="scope.row.fieldName" placeholder="如：中文" />
+        </template>
+      </el-table-column>
+      <el-table-column prop="jsonKey" label="JSON文件标识" >
+        <template #default="scope">
+          <el-input v-model="scope.row.jsonKey" placeholder="如：zh" />
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" width="80">
+        <template #default="scope">
+          <el-button
+            type="danger"
+            link
+            @click="removeLanguageConfig(scope.$index)"
+            :disabled="languageConfig.length <= 1"
+          >
+            删除
+          </el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+    
+    <div style="margin-top: 15px;">
+      <el-button type="primary" @click="addLanguageConfig">
+        <el-icon><Plus /></el-icon>
+        添加语言字段
+      </el-button>
+    </div>
+    
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="cancelConfigDialog">取消</el-button>
+        <el-button type="primary" @click="saveConfigDialog">
+          保存配置
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
 </template>
 
 
@@ -155,12 +231,23 @@
 import { bitable } from '@lark-base-open/js-sdk';
 import { ref, onMounted, watch, computed, h } from 'vue';
 import { ElMessage } from 'element-plus';
-import { UploadFilled, Download, Upload } from '@element-plus/icons-vue';
+import { UploadFilled, Download, Upload, Setting, Plus } from '@element-plus/icons-vue';
 
 // 响应式数据
 const formData = ref({ table: '' });
 const tableMetaList = ref([]);
 const foldersWithTables = ref([]);
+
+// 语言字段配置
+const languageConfig = ref([
+  { fieldName: '中文', jsonKey: 'zh', enabled: true },
+  { fieldName: '英文', jsonKey: 'en', enabled: true }
+]);
+
+// 语言配置弹窗
+const configDialog = ref({
+  visible: false
+});
 
 // 导入弹窗相关数据
 const importDialog = ref({
@@ -177,6 +264,11 @@ const canConfirmImport = computed(() => {
   return importDialog.value.targetLanguage && 
          importDialog.value.fileList.length > 0 && 
          importDialog.value.jsonData;
+});
+
+// 计算属性：启用的语言配置
+const enabledLanguageConfigs = computed(() => {
+  return languageConfig.value.filter(config => config.enabled && config.fieldName && config.jsonKey);
 });
 
 // 添加记录功能
@@ -246,11 +338,73 @@ const cancelImport = () => {
   importDialog.value.jsonData = null;
 };
 
+// 打开语言配置弹窗
+const openConfigDialog = () => {
+  configDialog.value.visible = true;
+};
+
+// 添加语言配置
+const addLanguageConfig = () => {
+  languageConfig.value.push({
+    fieldName: '',
+    jsonKey: '',
+    enabled: true
+  });
+};
+
+// 删除语言配置
+const removeLanguageConfig = (index) => {
+  if (languageConfig.value.length > 1) {
+    languageConfig.value.splice(index, 1);
+  }
+};
+
+// 取消配置弹窗
+const cancelConfigDialog = () => {
+  configDialog.value.visible = false;
+  // 这里可以重置为原来的配置，暂时不做处理
+};
+
+// 保存配置
+const saveConfigDialog = () => {
+  // 验证配置
+  const enabledConfigs = languageConfig.value.filter(config => config.enabled);
+  
+  if (enabledConfigs.length === 0) {
+    ElMessage.error('至少需要启用一个语言字段');
+    return;
+  }
+  
+  // 检查是否有空的字段名或JSON标识
+  const hasEmpty = enabledConfigs.some(config => !config.fieldName.trim() || !config.jsonKey.trim());
+  if (hasEmpty) {
+    ElMessage.error('启用的语言字段不能有空的字段名或JSON标识');
+    return;
+  }
+  
+  // 检查JSON标识是否重复
+  const jsonKeys = enabledConfigs.map(config => config.jsonKey.trim());
+  const uniqueKeys = new Set(jsonKeys);
+  if (jsonKeys.length !== uniqueKeys.size) {
+    ElMessage.error('JSON文件标识不能重复');
+    return;
+  }
+  
+  // 保存配置到本地存储
+  localStorage.setItem('languageConfig', JSON.stringify(languageConfig.value));
+  
+  configDialog.value.visible = false;
+  ElMessage.success('语言字段配置已保存');
+};
+
 // 获取确认标题
 const getConfirmTitle = () => {
   if (!importDialog.value.jsonData) return '';
   const recordCount = Object.keys(importDialog.value.jsonData).length;
-  const languageName = importDialog.value.targetLanguage === 'zh' ? '中文' : '英文';
+  const targetConfig = enabledLanguageConfigs.value.find(config => 
+    config.jsonKey === importDialog.value.targetLanguage
+  );
+  const languageName = targetConfig?.fieldName || '目标语言';
   return `确定要将 ${recordCount} 条记录导入到${languageName}字段吗？`;
 };
 
@@ -278,8 +432,13 @@ const executeImport = async () => {
     
     // 查找目标字段
     const keyField = fieldMetaList.find(field => field.name === 'key');
+    
+    // 根据配置查找目标语言字段
+    const targetLanguageConfig = enabledLanguageConfigs.value.find(config => 
+      config.jsonKey === importDialog.value.targetLanguage
+    );
     const targetLanguageField = fieldMetaList.find(field => 
-      field.name === (importDialog.value.targetLanguage === 'zh' ? '中文' : '英文')
+      field.name === targetLanguageConfig?.fieldName
     );
     
     if (!keyField) {
@@ -288,7 +447,7 @@ const executeImport = async () => {
     }
     
     if (!targetLanguageField) {
-      const fieldName = importDialog.value.targetLanguage === 'zh' ? '中文' : '英文';
+      const fieldName = targetLanguageConfig?.fieldName || '目标语言';
       ElMessage.error(`表格中未找到"${fieldName}"字段，请先创建该字段`);
       return;
     }
@@ -331,7 +490,11 @@ const executeImport = async () => {
       }
     }
     
-    ElMessage.success(`导入完成！成功导入 ${importedCount} 条记录到 ${importDialog.value.targetLanguage === 'zh' ? '中文' : '英文'} 字段`);
+    const targetConfig = enabledLanguageConfigs.value.find(config => 
+      config.jsonKey === importDialog.value.targetLanguage
+    );
+    const languageName = targetConfig?.fieldName || '目标语言';
+    ElMessage.success(`导入完成！成功导入 ${importedCount} 条记录到 ${languageName} 字段`);
     
     // 关闭弹窗并清理数据
     importDialog.value.visible = false;
@@ -351,7 +514,7 @@ const exportTableToJson = async () => {
     ElMessage.info('开始处理所有表格的多语言数据...');
     
     // 按文件夹分组的语言数据
-    const folderLanguageData = new Map();
+    const allFoldersLanguageData = new Map();
     
     let totalProcessedTables = 0;
     let totalRecords = 0;
@@ -360,9 +523,11 @@ const exportTableToJson = async () => {
     for (const folder of foldersWithTables.value) {
       console.log(`处理文件夹: ${folder.name}`);
       
-      // 初始化当前文件夹的语言数据
-      const folderZhData = {};
-      const folderEnData = {};
+      // 初始化当前文件夹的语言数据（动态支持多语言）
+      const currentFolderLanguageData = {};
+      enabledLanguageConfigs.value.forEach(config => {
+        currentFolderLanguageData[config.jsonKey] = {};
+      });
       
       // 处理文件夹内的所有表格
       for (const tableInfo of folder.tables) {
@@ -377,8 +542,18 @@ const exportTableToJson = async () => {
           
           // 查找语言相关字段
           const keyField = fieldMetaList.find(field => field.name === 'key');
-          const chineseField = fieldMetaList.find(field => field.name === '中文');
-          const englishField = fieldMetaList.find(field => field.name === '英文');
+          
+          // 根据配置查找所有语言字段
+          const languageFields = {};
+          enabledLanguageConfigs.value.forEach(config => {
+            const field = fieldMetaList.find(field => field.name === config.fieldName);
+            if (field) {
+              languageFields[config.jsonKey] = {
+                field: field,
+                config: config
+              };
+            }
+          });
 
 
           if (!keyField) {
@@ -387,21 +562,19 @@ const exportTableToJson = async () => {
           }
 
           // 检查语言字段的可用性
-          const hasChineseField = !!chineseField;
-          const hasEnglishField = !!englishField;
+          const availableLanguages = Object.keys(languageFields);
           
-          if (!hasChineseField && !hasEnglishField) {
-            console.warn(`    跳过表格 "${tableInfo.name}": 缺少中文和英文字段`);
+          if (availableLanguages.length === 0) {
+            console.warn(`    跳过表格 "${tableInfo.name}": 缺少配置的语言字段`);
             continue;
           }
           
-          if (!hasChineseField) {
-            console.warn(`    表格 "${tableInfo.name}": 缺少中文字段，将只处理英文数据`);
-          }
-          
-          if (!hasEnglishField) {
-            console.warn(`    表格 "${tableInfo.name}": 缺少英文字段，将只处理中文数据`);
-          }
+          // 报告缺失的语言字段
+          enabledLanguageConfigs.value.forEach(config => {
+            if (!languageFields[config.jsonKey]) {
+              console.warn(`    表格 "${tableInfo.name}": 缺少${config.fieldName}字段，将跳过该语言`);
+            }
+          });
 
           // 获取所有记录
           const recordList = await table.getRecords({
@@ -415,8 +588,6 @@ const exportTableToJson = async () => {
           
           recordList.records.forEach(record => {
             const keyValue = record.fields[keyField.id]?.[0]?.text;
-            const chineseValue = hasChineseField ? record.fields[chineseField.id]?.[0]?.text : null;
-            const englishValue = hasEnglishField ? record.fields[englishField.id]?.[0]?.text : null;
 
             // 必须有key字段，否则跳过
             if (!keyValue) {
@@ -424,23 +595,24 @@ const exportTableToJson = async () => {
               return;
             }
 
-            // 处理中文数据
-            if (hasChineseField && chineseValue) {
-              folderZhData[keyValue] = chineseValue;
-            }
-            
-            // 处理英文数据
-            if (hasEnglishField && englishValue) {
-              folderEnData[keyValue] = englishValue;
-            }
+            // 处理各种语言数据
+            const languageValues = {};
+            availableLanguages.forEach(langKey => {
+              const fieldInfo = languageFields[langKey];
+              const value = record.fields[fieldInfo.field.id]?.[0]?.text;
+              if (value) {
+                currentFolderLanguageData[langKey][keyValue] = value;
+                languageValues[langKey] = value;
+              }
+            });
 
             // 统计记录类型
-            const hasValidChinese = hasChineseField && chineseValue;
-            const hasValidEnglish = hasEnglishField && englishValue;
+            const validLanguageCount = Object.keys(languageValues).length;
+            const totalLanguageCount = availableLanguages.length;
             
-            if (hasValidChinese && hasValidEnglish) {
+            if (validLanguageCount === totalLanguageCount) {
               validRecords++; // 完整记录
-            } else if (hasValidChinese || hasValidEnglish) {
+            } else if (validLanguageCount > 0) {
               partialRecords++; // 部分记录
             } else {
               skippedRecords++; // 跳过的记录（只有key没有翻译）
@@ -467,32 +639,56 @@ const exportTableToJson = async () => {
       }
 
       // 如果当前文件夹有数据，保存到结果中
-      const zhCount = Object.keys(folderZhData).length;
-      const enCount = Object.keys(folderEnData).length;
+      const languageCounts = {};
+      let maxCount = 0;
+      let hasData = false;
       
-      if (zhCount > 0 || enCount > 0) {
-        folderLanguageData.set(folder.name, {
-          zhData: folderZhData,
-          enData: folderEnData,
-          recordCount: Math.max(zhCount, enCount) // 使用较大的数量作为记录数
+      enabledLanguageConfigs.value.forEach(config => {
+        const count = Object.keys(currentFolderLanguageData[config.jsonKey] || {}).length;
+        languageCounts[config.jsonKey] = count;
+        maxCount = Math.max(maxCount, count);
+        if (count > 0) hasData = true;
+      });
+      
+      if (hasData) {
+        // 构建要保存的数据对象
+        const saveData = {
+          recordCount: maxCount
+        };
+        
+        // 添加所有语言数据
+        enabledLanguageConfigs.value.forEach(config => {
+          const dataKey = config.jsonKey === 'zh' ? 'zhData' : 
+                         config.jsonKey === 'en' ? 'enData' : 
+                         `${config.jsonKey}Data`;
+          saveData[dataKey] = currentFolderLanguageData[config.jsonKey] || {};
         });
+        
+        allFoldersLanguageData.set(folder.name, saveData);
+        
         console.log(`文件夹 "${folder.name}" 完成:`);
-        console.log(`  - 中文记录: ${zhCount} 条`);
-        console.log(`  - 英文记录: ${enCount} 条`);
-        if (zhCount !== enCount) {
-          console.log(`  ⚠️  中英文记录数量不一致，可能存在部分翻译缺失`);
+        enabledLanguageConfigs.value.forEach(config => {
+          const count = languageCounts[config.jsonKey];
+          console.log(`  - ${config.fieldName}记录: ${count} 条`);
+        });
+        
+        // 检查是否有记录数量不一致的情况
+        const counts = Object.values(languageCounts);
+        const minCount = Math.min(...counts);
+        if (minCount !== maxCount) {
+          console.log(`  ⚠️  各语言记录数量不一致，可能存在部分翻译缺失`);
         }
       }
     }
 
-    if (folderLanguageData.size === 0) {
+    if (allFoldersLanguageData.size === 0) {
       ElMessage.warning('没有找到包含有效多语言数据的表格');
       return;
     }
 
     // 转换为后端API需要的格式
     const exportData = {};
-    folderLanguageData.forEach((data, folderName) => {
+    allFoldersLanguageData.forEach((data, folderName) => {
       exportData[folderName] = data;
     });
 
@@ -515,29 +711,52 @@ const exportTableToJson = async () => {
     const result = await response.json();
     
     if (result.success) {
-      // 计算总的中英文记录数
-      let totalZhRecords = 0;
-      let totalEnRecords = 0;
-      folderLanguageData.forEach((data) => {
-        totalZhRecords += Object.keys(data.zhData).length;
-        totalEnRecords += Object.keys(data.enData).length;
+      // 计算总的各语言记录数
+      const totalLanguageRecords = {};
+      enabledLanguageConfigs.value.forEach(config => {
+        totalLanguageRecords[config.jsonKey] = 0;
+      });
+      
+      allFoldersLanguageData.forEach((data) => {
+        enabledLanguageConfigs.value.forEach(config => {
+          const dataKey = config.jsonKey === 'zh' ? 'zhData' : 
+                         config.jsonKey === 'en' ? 'enData' : 
+                         `${config.jsonKey}Data`;
+          const records = data[dataKey] || {};
+          totalLanguageRecords[config.jsonKey] += Object.keys(records).length;
+        });
       });
       
       // 构建消息内容数组
       const messageLines = [
         h('div', { style: 'font-weight: bold; color: #67C23A; margin-bottom: 8px;' }, '✅ 成功生成多语言文件！'),
         h('div', { style: 'margin-bottom: 4px;' }, `📊 处理统计：${totalProcessedTables} 个表格，${totalRecords} 条总记录`),
-        h('div', { style: 'margin-bottom: 4px;' }, `📁 生成文件：${folderLanguageData.size} 个文件夹`),
-        h('div', { style: 'margin-bottom: 4px;' }, `🇨🇳 中文记录：${totalZhRecords} 条`),
-        h('div', { style: 'margin-bottom: 4px;' }, `🇺🇸 英文记录：${totalEnRecords} 条`)
+        h('div', { style: 'margin-bottom: 4px;' }, `📁 生成文件：${allFoldersLanguageData.size} 个文件夹`)
       ];
       
-      // 如果中英文记录数量不一致，添加警告信息
-      if (totalZhRecords !== totalEnRecords) {
+      // 动态添加各语言记录统计
+      enabledLanguageConfigs.value.forEach(config => {
+        const count = totalLanguageRecords[config.jsonKey];
+        const emoji = config.jsonKey === 'zh' ? '🇨🇳' : 
+                     config.jsonKey === 'en' ? '🇺🇸' : 
+                     config.jsonKey === 'ja' ? '🇯🇵' : 
+                     config.jsonKey === 'fr' ? '🇫🇷' : 
+                     config.jsonKey === 'de' ? '🇩🇪' : '🌐';
+        messageLines.push(
+          h('div', { style: 'margin-bottom: 4px;' }, `${emoji} ${config.fieldName}记录：${count} 条`)
+        );
+      });
+      
+      // 检查各语言记录数量是否一致
+      const recordCounts = Object.values(totalLanguageRecords);
+      const maxRecordCount = Math.max(...recordCounts);
+      const minRecordCount = Math.min(...recordCounts);
+      
+      if (minRecordCount !== maxRecordCount) {
         messageLines.push(
           h('div', { 
             style: 'margin-top: 8px; padding: 6px; background-color: #FDF6EC; border-left: 4px solid #E6A23C; color: #E6A23C; font-size: 13px;' 
-          }, '⚠️ 注意：中英文记录数量不一致，部分翻译可能缺失')
+          }, '⚠️ 注意：各语言记录数量不一致，部分翻译可能缺失')
         );
       }
       
@@ -667,9 +886,29 @@ watch(() => formData.value.table, async (newTableId, oldTableId) => {
   }
 });
 
+// 加载语言配置
+const loadLanguageConfig = () => {
+  try {
+    const savedConfig = localStorage.getItem('languageConfig');
+    if (savedConfig) {
+      languageConfig.value = JSON.parse(savedConfig);
+    }
+  } catch (error) {
+    console.error('加载语言配置失败:', error);
+    // 使用默认配置
+    languageConfig.value = [
+      { fieldName: '中文', jsonKey: 'zh', enabled: true },
+      { fieldName: '英文', jsonKey: 'en', enabled: true }
+    ];
+  }
+};
+
 // 组件挂载时的初始化
 onMounted(async () => {
   try {
+    // 加载语言配置
+    loadLanguageConfig();
+    
     const [tableList, selection] = await Promise.all([bitable.base.getTableMetaList(), bitable.base.getSelection()]);
     formData.value.table = selection.tableId;
     tableMetaList.value = tableList;
@@ -743,6 +982,11 @@ onMounted(async () => {
     font-size: 40px;
     margin-bottom: 16px;
     color: var(--el-color-primary);
+  }
+  
+  /* 语言配置弹窗样式 */
+  .config-description {
+    margin-bottom: 15px;
   }
 </style>
 
