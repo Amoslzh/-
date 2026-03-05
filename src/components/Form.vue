@@ -1,5 +1,14 @@
 <template>
   <el-form ref="form" class="form" :model="formData" label-position="top">
+    <el-button 
+      type="warning" 
+      plain 
+      size="large" 
+      @click="test" 
+      style="margin-left: 10px;"
+    >
+      fff
+    </el-button>
     <!-- <el-form-item label="开发指南">
       <a
         href="https://bytedance.feishu.cn/docx/HazFdSHH9ofRGKx8424cwzLlnZc"
@@ -280,6 +289,53 @@ const addRecord = async () => {
   }
 };
 
+const test = async()=>{
+  // 获取多维表格实例
+  const table = await bitable.base.getTableById(formData.value.table);
+
+  const recordIdList = await table.getRecordIdListByPage({});
+  console.log(recordIdList);
+  const recordIdList2 = await table.getRecordIdListByPage({pageToken: recordIdList.pageToken});
+  console.log(recordIdList2);
+
+  //返回示例
+//   {
+//     "total": 4,
+//     "hasMore": true,
+//     "recordIds": [
+// 		....
+//     ],
+//     "pageToken": 200
+// }
+
+
+
+  return
+
+  // 获取所有记录
+  const recordList = await table.getRecordList()
+
+  // 获取key字段实例
+  const singleSelectField = await table.getFieldByName('key');
+
+
+  for (const cordId of recordList.recordList) {
+    
+    //查看当前行key字段的值
+    const cellstr = await singleSelectField.getCellString(cordId.recordId)
+    //找到key值为test那一行
+    if (cellstr === "test") {
+
+      // 获取英文字段实例
+      const changeField = await table.getFieldByName('英文');
+      // 设置该行英文字段的值
+      await changeField.setValue(cordId.recordId, "test_en")
+    }
+  }
+  
+  
+}
+
 // 打开导入弹窗
 const openImportDialog = () => {
   if (!formData.value.table) {
@@ -431,62 +487,142 @@ const executeImport = async () => {
     console.log('当前表格字段:', fieldMetaList);
     
     // 查找目标字段
-    const keyField = fieldMetaList.find(field => field.name === 'key');
+    const keyFieldMeta = fieldMetaList.find(field => field.name === 'key');
     
     // 根据配置查找目标语言字段
     const targetLanguageConfig = enabledLanguageConfigs.value.find(config => 
       config.jsonKey === importDialog.value.targetLanguage
     );
-    const targetLanguageField = fieldMetaList.find(field => 
+    const targetLanguageFieldMeta = fieldMetaList.find(field => 
       field.name === targetLanguageConfig?.fieldName
     );
     
-    if (!keyField) {
+    if (!keyFieldMeta) {
       ElMessage.error('表格中未找到"key"字段，请先创建该字段');
       return;
     }
     
-    if (!targetLanguageField) {
+    if (!targetLanguageFieldMeta) {
       const fieldName = targetLanguageConfig?.fieldName || '目标语言';
       ElMessage.error(`表格中未找到"${fieldName}"字段，请先创建该字段`);
       return;
     }
     
-    console.log('找到字段:', { keyField, targetLanguageField });
+    console.log('找到字段:', { keyFieldMeta, targetLanguageFieldMeta });
     
-    // 准备要导入的记录数组
-    const recordsToAdd = [];
-    const jsonData = importDialog.value.jsonData;
+    // 获取字段实例（用于读取和设置值）
+    const keyField = await table.getFieldByName('key');
+    const targetLanguageField = await table.getFieldByName(targetLanguageConfig.fieldName);
     
-    for (const [key, value] of Object.entries(jsonData)) {
-      const record = {
-        fields: {
-          [keyField.id]: key,
-          [targetLanguageField.id]: value
-        }
-      };
-      recordsToAdd.push(record);
+    // 获取所有记录ID（使用getRecordIdListByPage分页获取）
+    const allRecordIds = [];
+    let pageToken = undefined;
+    let hasMore = true;
+    
+    while (hasMore) {
+      const result = await table.getRecordIdListByPage({
+        pageSize: 200,
+        pageToken: pageToken
+      });
+      allRecordIds.push(...result.recordIds);
+      hasMore = result.hasMore;
+      pageToken = result.pageToken;
     }
     
-    console.log('准备导入的记录:', recordsToAdd);
+    console.log('当前表格记录数:', allRecordIds.length);
     
-    // 批量添加记录 (API限制单次最多5000条)
-    const batchSize = 1000; // 为了稳定性，使用较小的批次
-    let importedCount = 0;
-    
-    for (let i = 0; i < recordsToAdd.length; i += batchSize) {
-      const batch = recordsToAdd.slice(i, i + batchSize);
-      console.log(`导入第 ${Math.floor(i / batchSize) + 1} 批，${batch.length} 条记录`);
-      
+    // 构建 key -> recordId 的映射
+    const keyToRecordMap = new Map();
+    for (const recordId of allRecordIds) {
       try {
-        await table.addRecords(batch);
-        importedCount += batch.length;
-        
-        // 显示进度
-        ElMessage.info(`已导入 ${importedCount}/${recordsToAdd.length} 条记录`);
+        const keyValue = await keyField.getCellString(recordId);
+        if (keyValue) {
+          keyToRecordMap.set(keyValue, recordId);
+        }
       } catch (error) {
-        console.error(`第 ${Math.floor(i / batchSize) + 1} 批导入失败:`, error);
-        ElMessage.error(`部分记录导入失败: ${error.message}`);
+        console.warn(`读取recordId=${recordId}的key值失败:`, error);
+      }
+    }
+    console.log('已存在的key数量:', keyToRecordMap.size);
+    
+    const jsonData = importDialog.value.jsonData;
+    const jsonKeys = Object.keys(jsonData);
+    
+    // 分离需要更新的记录和需要新增的记录
+    const recordsToUpdate = [];
+    const recordsToAdd = [];
+    
+    for (const key of jsonKeys) {
+      const value = jsonData[key];
+      if (keyToRecordMap.has(key)) {
+        recordsToUpdate.push({
+          recordId: keyToRecordMap.get(key),
+          value: value
+        });
+      } else {
+        recordsToAdd.push({
+          key: key,
+          value: value
+        });
+      }
+    }
+    
+    console.log('需要更新的记录数:', recordsToUpdate.length);
+    console.log('需要新增的记录数:', recordsToAdd.length);
+    
+    let importedCount = 0;
+    let updatedCount = 0;
+    
+    // 先处理更新（使用setRecords批量更新，每次最多200条）
+    if (recordsToUpdate.length > 0) {
+      console.log(`开始更新 ${recordsToUpdate.length} 条记录...`);
+      
+      const batchSize = 200;
+      for (let i = 0; i < recordsToUpdate.length; i += batchSize) {
+        const batch = recordsToUpdate.slice(i, i + batchSize);
+        console.log(`更新第 ${Math.floor(i / batchSize) + 1} 批，${batch.length} 条记录`);
+        
+        const records = batch.map(r => ({
+          recordId: r.recordId,
+          fields: {
+            [targetLanguageFieldMeta.id]: r.value
+          }
+        }));
+        
+        try {
+          await table.setRecords(records);
+          updatedCount += batch.length;
+        } catch (error) {
+          console.error(`第 ${Math.floor(i / batchSize) + 1} 批更新失败:`, error);
+        }
+        
+        ElMessage.info(`已更新 ${updatedCount}/${recordsToUpdate.length} 条记录`);
+      }
+    }
+    
+    // 再处理新增（使用addRecords批量新增，每次最多200条）
+    if (recordsToAdd.length > 0) {
+      const batchSize = 200;
+      for (let i = 0; i < recordsToAdd.length; i += batchSize) {
+        const batch = recordsToAdd.slice(i, i + batchSize);
+        console.log(`新增第 ${Math.floor(i / batchSize) + 1} 批，${batch.length} 条记录`);
+        
+        const records = batch.map(r => ({
+          fields: {
+            [keyFieldMeta.id]: r.key,
+            [targetLanguageFieldMeta.id]: r.value
+          }
+        }));
+        
+        try {
+          await table.addRecords(records);
+          importedCount += batch.length;
+          
+          ElMessage.info(`已新增 ${importedCount}/${recordsToAdd.length} 条记录`);
+        } catch (error) {
+          console.error(`第 ${Math.floor(i / batchSize) + 1} 批新增失败:`, error);
+          ElMessage.error(`部分记录新增失败: ${error.message}`);
+        }
       }
     }
     
@@ -494,7 +630,7 @@ const executeImport = async () => {
       config.jsonKey === importDialog.value.targetLanguage
     );
     const languageName = targetConfig?.fieldName || '目标语言';
-    ElMessage.success(`导入完成！成功导入 ${importedCount} 条记录到 ${languageName} 字段`);
+    ElMessage.success(`导入完成！更新 ${updatedCount} 条记录，新增 ${importedCount} 条记录到 ${languageName} 字段`);
     
     // 关闭弹窗并清理数据
     importDialog.value.visible = false;
